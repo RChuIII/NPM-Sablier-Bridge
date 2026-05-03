@@ -1,0 +1,11 @@
+services:
+  sablier-hook:
+    build: .
+    container_name: sablier-hook
+    ports:
+      - "8080:8080"
+    environment:
+      - SABLIER_BASE=[whatever your Sablier URL is]
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
